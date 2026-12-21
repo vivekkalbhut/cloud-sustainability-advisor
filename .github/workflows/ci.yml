@@ -1,0 +1,70 @@
+name: CI — Quality, Evaluation & IaC Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-test-eval:
+    name: Lint, Typecheck, Unit Tests & Offline Golden Eval
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Ruff lint check
+        run: ruff check sustainability_advisor tests evals scripts
+
+      - name: Mypy static type check
+        run: mypy sustainability_advisor
+
+      - name: Run pytest unit & integration suite
+        run: pytest --cov=sustainability_advisor --cov-report=term-missing
+
+      - name: Run offline golden regression evaluation suite
+        run: python -m evals.run_eval --mode offline
+
+      - name: Static check for accidentally committed secrets
+        run: |
+          if grep -rnE "AIza[0-9A-Za-z\-_]{30,}|sk-[A-Za-z0-9]{24,}|BEGIN PRIVATE KEY" sustainability_advisor terraform scripts; then
+            echo "ERROR: Potential hardcoded credential detected!"
+            exit 1
+          fi
+
+  terraform-validate:
+    name: Terraform Format & Validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.0"
+
+      - name: Terraform fmt check
+        working-directory: terraform
+        run: terraform fmt -check -recursive
+
+      - name: Terraform init (no backend) & validate
+        working-directory: terraform
+        run: |
+          terraform init -backend=false
+          terraform validate

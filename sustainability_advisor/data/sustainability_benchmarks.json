@@ -1,0 +1,68 @@
+{
+  "documents": [
+    {
+      "id": "ghg-scope2-dual-reporting",
+      "title": "GHG Protocol Scope 2 Dual Reporting (Location-Based vs. Market-Based)",
+      "category": "methodology",
+      "tags": ["ghg", "scope 2", "location-based", "market-based", "cfe", "reporting"],
+      "source_url": "https://ghgprotocol.org/scope-2-guidance",
+      "content": "Under the GHG Protocol Scope 2 Guidance, organizations must report purchased electricity emissions using two methods: (1) Location-based, reflecting the average grid carbon intensity (gCO2eq/kWh) where electricity consumption occurs; and (2) Market-based, reflecting contractual renewable energy instruments and hourly Carbon-Free Energy (CFE) matching. Executive sustainability reports comparing on-premises data centers to cloud regions should always display both metrics transparently."
+    },
+    {
+      "id": "gcp-24x7-cfe-methodology",
+      "title": "Google Cloud 24/7 Carbon-Free Energy (CFE) & Low-CO2 Regions",
+      "category": "gcp_sustainability",
+      "tags": ["gcp", "cfe", "regions", "low co2", "renewable", "google cloud"],
+      "source_url": "https://cloud.google.com/sustainability/region-carbon",
+      "content": "Google Cloud publishes annual regional Carbon-Free Energy percentages (CFE%) and regional grid carbon intensities (gCO2eq/kWh). Regions achieving at least 75% CFE (or low grid intensity thresholds) are designated with a Low CO2 indicator. Choosing high-CFE regions such as northamerica-northeast1 (Montreal, ~98% CFE, ~11 gCO2eq/kWh) or europe-north1 (Finland, ~98% CFE, ~35 gCO2eq/kWh) drastically reduces both location-based and market-based workload emissions."
+    },
+    {
+      "id": "pue-efficiency-comparison",
+      "title": "Power Usage Effectiveness (PUE): Enterprise On-Premises vs. Hyperscale Cloud",
+      "category": "efficiency",
+      "tags": ["pue", "cooling", "energy", "datacenter", "hyperscale", "on-premises"],
+      "source_url": "https://www.google.com/about/datacenters/efficiency/",
+      "content": "Power Usage Effectiveness (PUE) is the ratio of total facility energy to IT equipment energy (ideal minimum is 1.0). Industry surveys consistently place average enterprise on-premises data centers between PUE 1.55 and 1.95 due to legacy CRAC cooling and partial rack loading. Google Cloud hyperscale data centers operate at a trailing 12-month fleet average PUE of approximately 1.09, cutting non-IT facility overhead energy by over 80%."
+    },
+    {
+      "id": "cloud-utilization-and-rightsizing",
+      "title": "Server Utilization Uplift & Cloud-Optimized Modernization Savings",
+      "category": "architecture",
+      "tags": ["utilization", "rightsizing", "autoscaling", "lift-and-shift", "modernization", "serverless"],
+      "source_url": "https://cloud.google.com/architecture/framework/sustainability",
+      "content": "Typical on-premises enterprise servers average 15% to 25% CPU utilization because capacity must be over-provisioned for peak seasonal loads and redundancy. Migrating via Lift-and-Shift captures hyperscale PUE and partial consolidation savings (~30-40% IT energy reduction). Adopting Cloud-Optimized patterns—right-sizing VMs, autoscaling, spot/preemptible batch jobs, and managed serverless services—reduces IT energy demand by 55% to 75% compared to static on-prem footprints."
+    },
+    {
+      "id": "scope3-embodied-hardware-carbon",
+      "title": "Scope 3 Amortized Server Embodied Carbon in Cloud Migrations",
+      "category": "methodology",
+      "tags": ["scope 3", "embodied carbon", "hardware", "refresh", "servers", "lifecycle"],
+      "source_url": "https://ghgprotocol.org/corporate-value-chain-scope-3-standard",
+      "content": "Manufacturing enterprise servers generates substantial upfront Scope 3 embodied emissions (often estimated around 1,000-1,500 kgCO2e per standard 2U server, higher for GPU nodes). When amortized over a 4-year on-premises refresh cycle, hardware manufacturing can represent 15-30% of a workload's total carbon footprint. Hyperscale cloud operators reduce per-workload embodied carbon through higher multi-tenant server packing, custom silicon efficiency, and circular component refurbishment."
+    },
+    {
+      "id": "water-usage-effectiveness",
+      "title": "Water Usage Effectiveness (WUE) & Sustainable Cooling Trade-offs",
+      "category": "efficiency",
+      "tags": ["wue", "water", "cooling", "sustainability", "evaporative"],
+      "source_url": "https://sustainability.google/",
+      "content": "Data center cooling impacts both electricity (PUE) and freshwater consumption (Water Usage Effectiveness, measured in liters per kWh of IT energy). Legacy perimeter cooling systems often exhibit higher combined energy and water footprints per compute unit. Executive sustainability assessments should present estimated water savings alongside carbon reductions while noting regional water-stress considerations."
+    },
+    {
+      "id": "esg-csrd-reporting-readiness",
+      "title": "ESG Disclosure Readiness (EU CSRD / ESRS E1 & Climate Reporting)",
+      "category": "governance",
+      "tags": ["esg", "csrd", "esrs", "disclosure", "executive", "compliance", "audit"],
+      "source_url": "https://cloud.google.com/carbon-footprint",
+      "content": "Boards and sustainability officers increasingly require auditable IT emissions telemetry to support frameworks such as EU CSRD (ESRS E1) and ISSB IFRS S2. Moving workloads to GCP enables automated monthly Scope 1/2/3 visibility via Google Cloud Carbon Footprint exports to BigQuery. Pre-migration estimates must clearly state modeling assumptions and include a disclaimer that automated projections do not replace third-party assured GHG inventories."
+    },
+    {
+      "id": "finops-greenops-alignment",
+      "title": "GreenOps Meets FinOps: Carbon-Aware Scheduling & Cost Co-Benefits",
+      "category": "strategy",
+      "tags": ["finops", "greenops", "cost", "electricity", "roadmap", "scheduling"],
+      "source_url": "https://cloud.google.com/architecture/framework/sustainability",
+      "content": "Energy reduction directly lowers electricity spend and cloud compute billing. Pairing FinOps right-sizing with GreenOps practices—such as placing latency-insensitive batch/AI jobs in Low-CO2 regions, turning off idle dev/test clusters overnight, and tracking gCO2e per business transaction—delivers simultaneous OpEx savings and measurable progress toward net-zero targets."
+    }
+  ]
+}

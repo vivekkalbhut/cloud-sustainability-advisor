@@ -1,0 +1,81 @@
+name: CD — Deploy to Google Cloud (Workload Identity Federation)
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target deployment environment"
+        required: true
+        default: "staging"
+        type: choice
+        options:
+          - staging
+          - production
+      deploy_target:
+        description: "Deployment target (cloud_run or agent_engine)"
+        required: true
+        default: "cloud_run"
+        type: choice
+        options:
+          - cloud_run
+          - agent_engine
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    name: Build, Evaluate & Deploy
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud via Workload Identity Federation
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_DEPLOY_SERVICE_ACCOUNT }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Configure Docker for Artifact Registry
+        if: inputs.deploy_target == 'cloud_run'
+        run: gcloud auth configure-docker "${{ vars.GCP_REGION }}-docker.pkg.dev" --quiet
+
+      - name: Build and push container image
+        if: inputs.deploy_target == 'cloud_run'
+        env:
+          IMAGE_URI: ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/greenshift-sustainability-advisor/advisor:${{ github.sha }}
+        run: |
+          docker build -t "$IMAGE_URI" .
+          docker push "$IMAGE_URI"
+
+      - name: Apply Terraform IaC for Cloud Run
+        if: inputs.deploy_target == 'cloud_run'
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.0"
+
+      - name: Run Terraform Apply
+        if: inputs.deploy_target == 'cloud_run'
+        working-directory: terraform
+        env:
+          TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+          TF_VAR_region: ${{ vars.GCP_REGION }}
+          TF_VAR_environment: ${{ inputs.environment }}
+          TF_VAR_container_image: ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/greenshift-sustainability-advisor/advisor:${{ github.sha }}
+        run: |
+          terraform init
+          terraform apply -auto-approve
+
+      - name: Deploy to Vertex AI Agent Engine (ADK CLI)
+        if: inputs.deploy_target == 'agent_engine'
+        run: |
+          pip install -e .
+          python scripts/deploy_agent_engine.py \
+            --project "${{ vars.GCP_PROJECT_ID }}" \
+            --region "${{ vars.GCP_REGION }}"

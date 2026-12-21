@@ -1,0 +1,47 @@
+# Python bytecode & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local secrets & environment files (NEVER commit .env!)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+service-account*.json
+
+# Local runtime databases & generated reports
+*.db
+*.sqlite
+*.sqlite3
+data_runtime/
+reports_output/
+
+# Test, lint & type-check caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Terraform state & variable overrides
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/terraform.tfvars
+terraform/.terraform.lock.hcl
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store

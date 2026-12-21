@@ -1,0 +1,95 @@
+{
+  "metadata": {
+    "description": "Publicly sourced on-premises grid emission factors, PUE/WUE baselines, server power/embodied-carbon assumptions, and U.S. EPA GHG Equivalencies constants.",
+    "sources": [
+      "https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator",
+      "https://ghgprotocol.org/scope-2-guidance",
+      "https://uptimeinstitute.com/"
+    ]
+  },
+  "onprem_grid_intensity_gco2_per_kwh": {
+    "us_average": 385.0,
+    "us_midwest": 480.0,
+    "us_east": 340.0,
+    "us_west": 240.0,
+    "us_texas": 410.0,
+    "canada_average": 120.0,
+    "uk": 205.0,
+    "germany": 350.0,
+    "france": 58.0,
+    "eu_average": 255.0,
+    "india": 680.0,
+    "singapore": 410.0,
+    "japan": 460.0,
+    "australia": 540.0,
+    "brazil": 85.0,
+    "global_average": 436.0
+  },
+  "cooling_profiles": {
+    "legacy_perimeter_crac": {
+      "default_pue": 1.95,
+      "wue_liters_per_kwh": 2.4,
+      "description": "Older raised-floor data center with perimeter CRAC units and minimal airflow containment."
+    },
+    "standard_raised_floor": {
+      "default_pue": 1.65,
+      "wue_liters_per_kwh": 1.9,
+      "description": "Typical enterprise data center matching global industry average PUE (~1.58-1.70)."
+    },
+    "hot_cold_aisle_containment": {
+      "default_pue": 1.45,
+      "wue_liters_per_kwh": 1.5,
+      "description": "Modernized enterprise facility with hot/cold aisle containment and variable-speed fans."
+    },
+    "modern_evaporative_or_liquid": {
+      "default_pue": 1.25,
+      "wue_liters_per_kwh": 1.25,
+      "description": "High-efficiency enterprise facility with free-air cooling or direct liquid cooling."
+    }
+  },
+  "workload_profiles": {
+    "general_enterprise": {
+      "avg_watts_per_server": 400.0,
+      "storage_and_network_overhead_pct": 0.18,
+      "lift_and_shift_it_efficiency_ratio": 0.62,
+      "cloud_optimized_it_efficiency_ratio": 0.38,
+      "description": "Mixed web, application, ERP, and relational database workloads."
+    },
+    "compute_intensive_analytics": {
+      "avg_watts_per_server": 550.0,
+      "storage_and_network_overhead_pct": 0.15,
+      "lift_and_shift_it_efficiency_ratio": 0.68,
+      "cloud_optimized_it_efficiency_ratio": 0.42,
+      "description": "Batch data warehouses, ETL pipelines, and high-CPU analytics clusters."
+    },
+    "ai_ml_gpu": {
+      "avg_watts_per_server": 1400.0,
+      "storage_and_network_overhead_pct": 0.12,
+      "lift_and_shift_it_efficiency_ratio": 0.72,
+      "cloud_optimized_it_efficiency_ratio": 0.48,
+      "description": "Accelerator-heavy model training and inference clusters."
+    },
+    "dev_test_bursty": {
+      "avg_watts_per_server": 320.0,
+      "storage_and_network_overhead_pct": 0.15,
+      "lift_and_shift_it_efficiency_ratio": 0.50,
+      "cloud_optimized_it_efficiency_ratio": 0.25,
+      "description": "Intermittent non-production environments that benefit sharply from autoscaling and scale-to-zero."
+    }
+  },
+  "embodied_carbon": {
+    "onprem_kgco2e_per_server_lifecycle": 1200.0,
+    "default_onprem_refresh_years": 4.0,
+    "cloud_embodied_reduction_factor": 0.35,
+    "notes": "Amortized Scope 3 manufacturing emissions estimate; cloud hyperscalers achieve higher multi-tenant server utilization and extended component lifecycles."
+  },
+  "electricity_defaults": {
+    "default_electricity_usd_per_kwh": 0.12
+  },
+  "epa_equivalencies": {
+    "tco2e_per_passenger_vehicle_year": 4.29,
+    "tco2e_per_home_electricity_year": 5.14,
+    "tco2e_per_urban_tree_seedling_10yr": 0.060,
+    "source_url": "https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator"
+  }
+}

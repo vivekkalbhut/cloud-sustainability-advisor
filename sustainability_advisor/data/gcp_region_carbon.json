@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "description": "Publicly sourced Google Cloud region Carbon-Free Energy (CFE%) and grid carbon intensity reference table for synthetic sustainability modeling.",
+    "source_url": "https://cloud.google.com/sustainability/region-carbon",
+    "gcp_fleet_average_pue": 1.09,
+    "gcp_reference_wue_liters_per_kwh": 1.15,
+    "disclaimer": "Illustrative reference values derived from publicly published Google Cloud sustainability data for educational/estimation purposes; not a certified GHG audit."
+  },
+  "regions": {
+    "northamerica-northeast1": {
+      "display_name": "Montreal, Canada",
+      "geographic_zone": "north_america",
+      "cfe_pct": 98.0,
+      "grid_carbon_intensity_gco2_per_kwh": 11.0,
+      "low_co2_certified": true
+    },
+    "northamerica-northeast2": {
+      "display_name": "Toronto, Canada",
+      "geographic_zone": "north_america",
+      "cfe_pct": 92.0,
+      "grid_carbon_intensity_gco2_per_kwh": 35.0,
+      "low_co2_certified": true
+    },
+    "us-west1": {
+      "display_name": "The Dalles, Oregon, USA",
+      "geographic_zone": "north_america",
+      "cfe_pct": 83.0,
+      "grid_carbon_intensity_gco2_per_kwh": 98.0,
+      "low_co2_certified": true
+    },
+    "us-central1": {
+      "display_name": "Council Bluffs, Iowa, USA",
+      "geographic_zone": "north_america",
+      "cfe_pct": 88.0,
+      "grid_carbon_intensity_gco2_per_kwh": 432.0,
+      "low_co2_certified": true
+    },
+    "us-east4": {
+      "display_name": "Ashburn, Virginia, USA",
+      "geographic_zone": "north_america",
+      "cfe_pct": 54.0,
+      "grid_carbon_intensity_gco2_per_kwh": 328.0,
+      "low_co2_certified": false
+    },
+    "us-east1": {
+      "display_name": "Moncks Corner, South Carolina, USA",
+      "geographic_zone": "north_america",
+      "cfe_pct": 33.0,
+      "grid_carbon_intensity_gco2_per_kwh": 495.0,
+      "low_co2_certified": false
+    },
+    "europe-north1": {
+      "display_name": "Hamina, Finland",
+      "geographic_zone": "europe",
+      "cfe_pct": 98.0,
+      "grid_carbon_intensity_gco2_per_kwh": 35.0,
+      "low_co2_certified": true
+    },
+    "europe-west6": {
+      "display_name": "Zurich, Switzerland",
+      "geographic_zone": "europe",
+      "cfe_pct": 90.0,
+      "grid_carbon_intensity_gco2_per_kwh": 78.0,
+      "low_co2_certified": true
+    },
+    "europe-west9": {
+      "display_name": "Paris, France",
+      "geographic_zone": "europe",
+      "cfe_pct": 87.0,
+      "grid_carbon_intensity_gco2_per_kwh": 56.0,
+      "low_co2_certified": true
+    },
+    "europe-west1": {
+      "display_name": "St. Ghislain, Belgium",
+      "geographic_zone": "europe",
+      "cfe_pct": 79.0,
+      "grid_carbon_intensity_gco2_per_kwh": 126.0,
+      "low_co2_certified": true
+    },
+    "europe-west4": {
+      "display_name": "Eemshaven, Netherlands",
+      "geographic_zone": "europe",
+      "cfe_pct": 66.0,
+      "grid_carbon_intensity_gco2_per_kwh": 318.0,
+      "low_co2_certified": false
+    },
+    "europe-west3": {
+      "display_name": "Frankfurt, Germany",
+      "geographic_zone": "europe",
+      "cfe_pct": 62.0,
+      "grid_carbon_intensity_gco2_per_kwh": 344.0,
+      "low_co2_certified": false
+    },
+    "southamerica-east1": {
+      "display_name": "Sao Paulo, Brazil",
+      "geographic_zone": "south_america",
+      "cfe_pct": 87.0,
+      "grid_carbon_intensity_gco2_per_kwh": 73.0,
+      "low_co2_certified": true
+    },
+    "asia-northeast1": {
+      "display_name": "Tokyo, Japan",
+      "geographic_zone": "asia_pacific",
+      "cfe_pct": 21.0,
+      "grid_carbon_intensity_gco2_per_kwh": 456.0,
+      "low_co2_certified": false
+    },
+    "asia-southeast1": {
+      "display_name": "Jurong West, Singapore",
+      "geographic_zone": "asia_pacific",
+      "cfe_pct": 6.0,
+      "grid_carbon_intensity_gco2_per_kwh": 442.0,
+      "low_co2_certified": false
+    },
+    "asia-east1": {
+      "display_name": "Changhua County, Taiwan",
+      "geographic_zone": "asia_pacific",
+      "cfe_pct": 15.0,
+      "grid_carbon_intensity_gco2_per_kwh": 428.0,
+      "low_co2_certified": false
+    },
+    "asia-south1": {
+      "display_name": "Mumbai, India",
+      "geographic_zone": "asia_pacific",
+      "cfe_pct": 12.0,
+      "grid_carbon_intensity_gco2_per_kwh": 640.0,
+      "low_co2_certified": false
+    },
+    "australia-southeast1": {
+      "display_name": "Sydney, Australia",
+      "geographic_zone": "asia_pacific",
+      "cfe_pct": 38.0,
+      "grid_carbon_intensity_gco2_per_kwh": 565.0,
+      "low_co2_certified": false
+    }
+  }
+}
